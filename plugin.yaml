@@ -1,0 +1,12 @@
+name: ask-profile
+version: "0.1.0"
+description: |
+  ask_profile tool: hand a task to another Hermes profile on the same gateway
+  through its API server (/p/<profile>/v1) and return the answer. The target
+  runs with its own tools and secrets; the caller only needs the target's API
+  key in ASK_PROFILE_KEY_<PROFILE>.
+
+provides_tools:
+  - ask_profile
+
+requires_env: []
