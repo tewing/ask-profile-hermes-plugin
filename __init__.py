@@ -39,7 +39,8 @@ def _err(msg):
 
 
 def ask_profile(p, env=_env, post=_post):
-    profile = str(p.get("profile") or "").strip().lower()
+    # voice transcripts split names ("Home Lab"), so drop all whitespace
+    profile = re.sub(r"\s+", "", str(p.get("profile") or "")).lower()
     task = str(p.get("task") or "").strip()
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", profile):
         return _err("profile must be a Hermes profile name, e.g. media")

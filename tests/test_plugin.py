@@ -40,6 +40,13 @@ class AskProfileTest(unittest.TestCase):
         r = json.loads(plugin.ask_profile({"profile": "../x", "task": "x"}, env=env({}), post=None))
         self.assertFalse(r["success"])
 
+    def test_spoken_name_with_spaces_is_joined(self):
+        calls = []
+        plugin.ask_profile({"profile": " Home Lab ", "task": "x"},
+                           env=env({"ASK_PROFILE_KEY_HOMELAB": "k"}),
+                           post=lambda url, *a: calls.append(url) or (200, b"{}"))
+        self.assertIn("/p/homelab/", calls[0])
+
     def test_http_error_is_reported(self):
         r = json.loads(plugin.ask_profile({"profile": "media", "task": "x"},
                                           env=env({"ASK_PROFILE_KEY_MEDIA": "k"}),
