@@ -30,6 +30,24 @@ class AskProfileTest(unittest.TestCase):
         self.assertEqual(seen["auth"], "Bearer k")
         self.assertEqual(seen["body"]["messages"][0]["content"], "list my library")
 
+    def test_shared_key_fallback(self):
+        seen = {}
+
+        def post(url, headers, body, timeout):
+            seen["auth"] = headers["Authorization"]
+            return 200, json.dumps({"choices": [{"message": {"content": "ok"}}]}).encode()
+
+        # shared key used when only it is set
+        r = json.loads(plugin.ask_profile({"profile": "media", "task": "t"},
+                                          env=env({"ASK_PROFILE_KEY": "shared"}), post=post))
+        self.assertEqual(r, {"success": True, "profile": "media", "answer": "ok"})
+        self.assertEqual(seen["auth"], "Bearer shared")
+        # per-profile key wins when both set
+        r = json.loads(plugin.ask_profile({"profile": "media", "task": "t"},
+                                          env=env({"ASK_PROFILE_KEY": "shared",
+                                                   "ASK_PROFILE_KEY_MEDIA": "per"}), post=post))
+        self.assertEqual(seen["auth"], "Bearer per")
+
     def test_no_key_means_unreachable(self):
         r = json.loads(plugin.ask_profile({"profile": "media", "task": "x"}, env=env({}),
                                           post=lambda *a: self.fail("must not post")))

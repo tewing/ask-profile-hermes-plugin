@@ -12,7 +12,8 @@ Set these in the calling profile's secrets:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `ASK_PROFILE_KEY_<PROFILE>` | none | The target profile's `API_SERVER_KEY`. A profile with no key here can't be asked. |
+| `ASK_PROFILE_KEY_<PROFILE>` | none | The target profile's `API_SERVER_KEY`. Takes precedence when set. |
+| `ASK_PROFILE_KEY` | none | Shared fallback key used when no per-profile key is set. A profile with neither can't be asked. |
 | `ASK_PROFILE_URL` | `http://127.0.0.1:8642` | The gateway's API server |
 | `ASK_PROFILE_TIMEOUT` | `240` | Seconds to wait for the answer |
 

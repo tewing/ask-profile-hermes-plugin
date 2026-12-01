@@ -46,9 +46,9 @@ def ask_profile(p, env=_env, post=_post):
         return _err("profile must be a Hermes profile name, e.g. media")
     if not task:
         return _err("task is required")
-    key = env("ASK_PROFILE_KEY_" + profile.upper().replace("-", "_"))
+    key = env("ASK_PROFILE_KEY_" + profile.upper().replace("-", "_")) or env("ASK_PROFILE_KEY")
     if not key:
-        return _err("profile %r is not reachable from here (no ASK_PROFILE_KEY_%s)"
+        return _err("profile %r is not reachable from here (no ASK_PROFILE_KEY_%s or ASK_PROFILE_KEY)"
                     % (profile, profile.upper().replace("-", "_")))
     base = (env("ASK_PROFILE_URL") or DEFAULT_URL).rstrip("/")
     timeout = float(env("ASK_PROFILE_TIMEOUT") or 240)
